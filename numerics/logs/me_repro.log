@@ -1,0 +1,5 @@
+m=6 ME surrogate/exact(tol1e-5) top: [(0.6608, 0.0), (0.6584, 0.0), (0.6169, 0.0), (0.6108, 0.0), (0.6007, 0.0), (0.5823, 0.0), (0.5715, 0.0), (0.5678, 0.0)]
+polished ME exact: 0.666666666666667 resid 1.457167719820518e-16   Bell-basis success of same device: 4.087528747658848e-31
+polished ME exact: 0.6666666666666672 resid 1.0061396160665481e-16   Bell-basis success of same device: 2.014936807132589e-31
+polished ME exact: 0.625 resid 1.960237527853792e-16   Bell-basis success of same device: 1.8836445868770288e-29
+polished ME exact: 0.6111106270618375 resid 7.979727989493313e-17   Bell-basis success of same device: 5.807506918097669e-32
