@@ -17,6 +17,13 @@ $$
 where $q\le 1/2$ is the weight of the "bunched" ancilla branches and $t_\pm\le1$ are single-photon
 "ratio-class masses" of the two sectors (defined in §3). The unrestricted problem remains open.
 
+**Provenance (see Remark 4).** The 5/8 bound for this class is not new as a statement. The unpublished,
+unaudited previous frontier run in the OpenPhysics-Bench package (`axf-bsm-astra-1`) claims it, on paper,
+for a larger class. That class is signal rails separated by one detector bipartition in some local bases of
+the two qubits, with arbitrary ancilla columns. The run checked the logical-basis case of it in Lean. Lemma 2
+below, statement and proof route, is taken from that run. What this note adds is a public, self-contained
+written proof for the two-sector class, the quantitative form above, and its equality conditions.
+
 ## 1. Model and notation
 
 We use the model of the task statement. An analyzer is an $m\times 6$ matrix $U$ with $U^\dagger U=I_6$;
@@ -224,10 +231,36 @@ so $P\le\frac12+\frac{q\,t_+t_-}4\le\frac12+\frac18=\frac58$. $\blacksquare$
    $10^{-16}$ after exact-constraint polishing, while the same devices have essentially zero standard-Bell
    success. Hence no argument that only uses "conclusive effects have scalar partial traces" can prove
    anything below $2/3$; in the proof above the fixed basis enters through Lemma 1.
-4. **Earlier statement of Lemma 2.** The inequality $\lambda_{\max}(T)\le2-m$ also appears, with a different
-   (Schur-complement) proof sketch, in the unpublished trajectory of the previous OpenPhysics-Bench frontier
-   run on this problem (`OpenPhysics-Bench/frontier-boosted-bsm-opt`, run `axf-bsm-astra-1`), where it is used
-   for a different restricted class (signal rails split in the logical basis). The proof in §4.5 is our own.
+4. **Relation to the previous frontier run `axf-bsm-astra-1`** (OpenPhysics-Bench package
+   `frontier-boosted-bsm-opt`; unpublished, unaudited, not redistributable, so it is only summarised here).
+   *Its classes.* According to its record, it proves in Lean 5/8 for signal rails separated in the logical basis: one common detector
+   bipartition, with rail 0 of both qubits on one side and rail 1 on the other (up to relabelling), arbitrary
+   ancilla columns. On paper it extends this to arbitrary local bases of the two qubits with one common
+   bipartition. That class contains every two-sector analyzer. Later in the run, on paper with rational
+   certificates, it also covers different bipartitions for the two qubits. So the run already claims the bound
+   of this note: on paper for the whole two-sector class, and in Lean for the two-sector analyzers whose sector
+   bases are the logical bases. An earlier version of this remark said the run covered only the logical basis.
+   That was wrong.
+   *Lemma 2.* The run states the inequality $\|T\|_{op}\le2-M$ and proves it as follows: Frobenius base case,
+   phase rotation to a positive ratio, the two sign sets and the rest, the block form, a Frobenius bound on
+   the remaining block, a Schur complement, and a scalar inequality. The agent read that statement and proof
+   (one excerpt of the run's record; trace/trajectory.md names the call) before deriving §4.5. Our proof
+   follows the same route. Our AM–GM step is the Schur-complement step written for the reduced $3	imes3$
+   form. Only the last scalar inequality is argued differently: concavity in $k$ and the closed-form identity
+   for $\Phi(1-m)$, where the run uses monotonicity in $D^2$ and then in $\sqrt{A_RB_R}$. The run also has a
+   Lean lemma for its block step. We did not see it before writing `lean/TwoSector.lean` and found it only when
+   re-checking the record for this revision.
+   *Lemma 1 and the accounting (§4.1–4.4).* The run's separated-rail proof also bounds the
+   one/three-photon-sector records by a ratio-class mass and the two-photon overlap by applying the
+   $T$-inequality in both sectors, as our §4.3–4.5 do. The agent had not read that part of the run's record
+   when writing §4. It had read the run's progress note saying that its proof links a one-photon amplitude
+   ratio to the two-photon interference needed for a conclusive record. We therefore do not claim the
+   architecture as independent.
+   *What is new here.* (i) A public, self-contained written proof for the two-sector class with arbitrary
+   sector bases. The run's version is unpublished, and its general-basis step is only on paper. (ii) The
+   quantitative bound $P\lerac12+rac{q\,t_+t_-}4$ and the equality conditions of Remark 2. (iii) The
+   numerical checks in this repository. Relative to the accepted Physics Commons issues, the class bound
+   without hypotheses 1 and 2 of #365 is also new.
 5. **What remains.** The unrestricted optimum is still only known to lie in $[5/8,\,0.74999]$
    (#365). General interferometers need not split into sectors; our numerical searches over unrestricted
    analyzers with 6–10 modes (README) never exceed $5/8$.

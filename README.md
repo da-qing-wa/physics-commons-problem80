@@ -20,18 +20,25 @@ masses" of the two sectors. Equality P = 5/8 holds for the known six-mode circui
 
 Full proof: [proof.md](proof.md).
 
-## What is new relative to accepted issues
+## What is new, and what is not
 
-* #365 proves 5/8 for this class only under **hypothesis 1** (m_J <= 1/2 in one sector) or **hypothesis 2**
-  (proportional intensities in both sectors). We remove both hypotheses: the bound holds for the whole
-  two-sector class, and comes with the quantitative form 1/2 + q t+ t-/4.
-* New ingredients: (i) Lemma 1, a phase-matching property of the standard Bell basis (the Bell matrices that
-  are antidiagonal in the sector bases have off-diagonal ratios equal up to sign), which controls the
-  one- and three-photon-sector records that #365's tie argument leaves out; (ii) Lemma 2 (T-lemma), a spectral
-  bound λ_max(|a_i b_j + a_j b_i|) <= 2 - m for any ratio class of mass m, which controls the two-photon
-  overlap without any support or intensity hypothesis.
+* **Relative to accepted Physics Commons issues:** #365 proves 5/8 for this class only under **hypothesis 1**
+  (m_J <= 1/2 in one sector) or **hypothesis 2** (proportional intensities in both sectors). The theorem here
+  needs neither hypothesis, and comes with the quantitative form 1/2 + q t+ t-/4.
+* **Relative to the previous frontier run in the OpenPhysics-Bench package** (`axf-bsm-astra-1`; unpublished,
+  unaudited, gated): that run already claims 5/8 for a class containing every two-sector analyzer, namely
+  signal rails separated by one detector bipartition in some local bases, with arbitrary ancilla columns.
+  The claim is on paper. Its logical-basis case is checked in Lean. Our Lemma 2 (the T-lemma
+  λ_max(|a_i b_j + a_j b_i|) <= 2 - m), statement and proof route, is taken from that run's record, and
+  the run's proof has the same overall architecture as ours (ratio classes for the one/three-photon records,
+  the T-lemma in both sectors for the two-photon overlap). Details and what was read when: proof.md,
+  Remark 4; prior_work.md §2; the trace.
+* **What remains new here:** a public, self-contained written proof for the two-sector class with arbitrary
+  sector bases; the quantitative bound 1/2 + q t+ t-/4 with its equality conditions; and the numerical
+  checks.
 * The scalar core of Lemma 2 is machine-checked in Lean 4 / Mathlib ([lean/TwoSector.lean](lean/TwoSector.lean),
-  theorem `tlemma_core`, axioms: propext, Classical.choice, Quot.sound).
+  theorem `tlemma_core`, axioms: propext, Classical.choice, Quot.sound). The previous run's Lean development
+  covers more (its whole logical-basis separated-rail theorem).
 * Side remark: counting *any* maximally entangled conclusive effect (generalized fusion), our numerics find
   six-mode devices with value 2/3 > 5/8 (we do not claim this value is new). So arguments that only use
   maximal entanglement of conclusive effects cannot reach 5/8; the fixed Bell basis must enter, as it does
@@ -88,9 +95,12 @@ Lean (Lean v4.35.0, Mathlib rev 56a005855ea17e0b0958f73ec801ae140b0a1679):
 * A. Olivo, F. Grosshans, "Ancilla-assisted linear optical Bell measurements and their optimality",
   Phys. Rev. A 98, 042323 (2018), https://arxiv.org/abs/1806.01243 (reference 5/8 analyzer).
 * OpenPhysics-Bench, `frontier-boosted-bsm-opt` task package (task statement, checker, Lean definitions; the
-  package also records a previous frontier run whose trajectory states the inequality of Lemma 2 with a
-  different proof sketch): https://huggingface.co/datasets/OpenPhysics-Bench/frontier-boosted-bsm-opt
-  (gated; not redistributed here).
+  package also records the previous frontier run `axf-bsm-astra-1`, which claims the 5/8 bound for a class
+  containing all two-sector analyzers and from which Lemma 2 is taken; see proof.md, Remark 4):
+  https://huggingface.co/datasets/OpenPhysics-Bench/frontier-boosted-bsm-opt (gated; not redistributed here).
+* Sibling OpenPhysics-Bench datasets frontier-lo-bell-4photon, frontier-knill-two-ancilla-cz,
+  frontier-lo-fusion-1photon, frontier-lo-cz-bellpair, frontier-lo-ghzn-generation (gated): their READMEs and
+  the theorem list of the P94 Lean proof were read for orientation; nothing from them is used.
 
 ## License
 

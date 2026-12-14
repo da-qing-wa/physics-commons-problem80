@@ -42,22 +42,45 @@ distinguishability trick (12), the split-sector tie analysis of split.md (cited,
 ## 2. Previous frontier run in the gated dataset (OpenPhysics-Bench, `frontier-boosted-bsm-opt`,
 run `axf-bsm-astra-1`, GPT-6.2 Astra, 24 h, 2026-11-25/26; L2, score 0)
 
-Read from `README.md`, `runs/axf-bsm-astra-1/metrics.json`, and the 62 progress messages in
-`steps/axf-bsm-astra-1.jsonl` (not copied; summary only, the dataset forbids redistribution):
+Unpublished and unaudited; the dataset forbids redistribution, so what follows is a short summary in my own
+words, not its text. What I read, and when, is listed at the end of this section.
 
 * Submitted the six-mode 5/8 circuit (L2, score 0). Two different 5/8 "probability profiles" were found
   by search: (1/4,1/4,1,1) and one with a single certain label.
-* Lean: 3/4 bound for arbitrary complex isometries (first moments); 5/8 for analyzers with two certain labels;
-  5/8 for "separated signal rails" (each qubit's two rails disjointly supported in some local basis).
-* Paper/numeric-certificate results (unaudited, not public): unrestricted bound ≈ 0.73967 by an
-  integer moment/LP certificate; 5/8 for ≤7-output analyzers with one certain label; 5/8 if the signal-only
-  interferometer already attains 1/2; per-record capture bounds (all four photons in a 4-dim output
-  subspace: ≤ 1/2; 5-dim: ≤ 5/8); many structured families (Fourier, Hadamard, disjoint ancilla supports…).
+* **Checked in Lean** (according to its progress messages and Lean files): the 3/4 bound for arbitrary complex
+  isometries (first moments); 5/8 for analyzers with two certain labels; and 5/8 for **signal rails separated
+  in the logical basis**: one common detector bipartition, with rail 0 of both qubits on one side and rail 1 on
+  the other (up to relabelling), arbitrary ancilla columns, any number of modes.
+* **Paper proofs, some with rational certificates** (not checked in Lean): the separated-rail bound extended
+  to **arbitrary local bases of the two qubits with one common bipartition**. This class contains every
+  two-sector analyzer of #365, and that extension appears about two hours into the run. Later, 5/8 when the
+  two qubits' rails are disjointly supported for **different** bipartitions, each in some local basis
+  (a four-parameter family of routing fractions, rational Bernstein certificates). Also: an unrestricted bound
+  ≈ 0.73967 by an integer moment/LP certificate; 5/8 for ≤7-output analyzers with one certain label; 5/8 if
+  the signal-only interferometer already attains 1/2; per-record capture bounds; many structured families.
   Both known 5/8 circuits are strict local maxima (also with vacuum extensions).
+* Its separated-rail proof uses the matrix inequality ‖T‖_op ≤ 2 − M, with T_ij = |a_i b_j + a_j b_i| and
+  M the mass of a ratio class. This is the inequality of my Lemma 2, and the run proves it by the same route
+  (see proof.md, Remark 4).
 * An *adaptive* (non-static) readout reaches 31/48 > 5/8, so any proof must use the fixed interferometer
   (a single static measurement), not only per-click-history constraints.
 * Numerical searches (penalised L-BFGS over polar-projected isometries, m up to ~16, real and complex,
   structured libraries, 13.4 M parameter pairs in one family) never exceeded 5/8.
+
+**What I read of prior benchmark runs** (every access is in trace/trajectory.md, with each withheld
+output described):
+* `frontier-boosted-bsm-opt` (this problem): README.md, RUNS.md, SCHEMA.md, `runs/axf-bsm-astra-1/metrics.json`,
+  best_run (rejudge.json, the submission file lists, the head of the submitted circuit.json), all ~60
+  progress messages and some optimiser code snippets in `steps/axf-bsm-astra-1.jsonl`, all before writing
+  this file. Later, before deriving Lemma 2, I read one ~4 kB excerpt of that run's `research/rail_general.md`
+  from the same steps file: the separated-rail statement and the statement and proof of ‖T‖_op ≤ 2 − M.
+  When I first wrote this section, my summary of the Lean result conflated it with the paper-only
+  local-basis extension. That is corrected above, after re-checking the record for the review of #808.
+* Sibling datasets `frontier-lo-bell-4photon` (P91), `frontier-knill-two-ancilla-cz` (P72),
+  `frontier-lo-fusion-1photon` (P94), `frontier-lo-cz-bellpair` (P92), `frontier-lo-ghzn-generation` (P97):
+  downloaded `task/` and `best_run/` (not `steps/`). Read: the Problem/Verification sections of all five
+  READMEs, the first 60 lines of P94's task.md, and the theorem names and doc-comments of P94's
+  `best_run/submission/Solution.lean`. No other sibling file was opened and no sibling code was reused.
 
 ## 3. Literature named in the brief / task (to be opened before citing)
 
